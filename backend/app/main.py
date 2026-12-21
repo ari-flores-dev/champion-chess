@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 from .analysis import analyze_pgn
 from .imports import chesscom_games, lichess_games
+from .lessons import CURRICULUM, check_exercise
 
 app = FastAPI(title="Champion Chess")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
@@ -37,3 +38,30 @@ def games(site: str, username: str, max: int = 20):
         raise HTTPException(404 if code == 404 else 502, "User not found." if code == 404 else f"{site} returned {code}.")
     except httpx.HTTPError:
         raise HTTPException(502, f"Could not reach {site}.")
+
+
+PUBLIC_CURRICULUM = {
+    **CURRICULUM,
+    "ranks": [
+        {**r, "lessons": [{**l, "exercises": [{k: v for k, v in ex.items() if k in ("fen", "prompt")} for ex in l["exercises"]]}
+                          for l in r["lessons"]]}
+        for r in CURRICULUM["ranks"]
+    ],
+}
+
+
+@app.get("/api/lessons")
+def lessons():
+    return PUBLIC_CURRICULUM
+
+
+class CheckRequest(BaseModel):
+    move: str = Field(max_length=5)
+
+
+@app.post("/api/lessons/{lesson_id}/exercises/{index}/check")
+def check(lesson_id: str, index: int, req: CheckRequest):
+    try:
+        return check_exercise(lesson_id, index, req.move)
+    except KeyError:
+        raise HTTPException(404, "No such exercise.")

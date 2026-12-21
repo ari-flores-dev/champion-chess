@@ -67,3 +67,35 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; colo
 .move.inaccuracy, .move.mistake, .move.blunder { color: var(--c); font-weight: 600; }
 .move.active { background: #4a4641; }
 .empty { color: #a09a93; }
+
+nav { display: flex; gap: 4px; margin-left: 16px; }
+.tab { background: none; border-color: transparent; }
+.tab.active { background: var(--panel); border-color: var(--border); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.lessons { grid-template-columns: 280px minmax(0, 1fr); }
+@media (max-width: 1000px) { .lessons { grid-template-columns: 1fr; } }
+.path h3 { margin: 14px 0 6px; font-size: 0.95rem; }
+.path h3 small { color: #a09a93; font-weight: normal; }
+.path ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.path li button { width: 100%; text-align: left; background: none; border-color: transparent; }
+.path li button.active { background: #3d3a36; border-color: var(--border); }
+.rank.locked h3 { color: #77716a; }
+.unlock { flex-direction: row; align-items: center; gap: 8px; margin-top: 16px; font-size: 0.85rem; }
+.unlock input { width: auto; }
+
+.lesson-body { min-width: 0; }
+.lesson h2 { font-size: 1.4rem; margin-bottom: 12px; }
+.mentor { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid #c9a227; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.55; max-width: 900px; }
+.mentor p { margin: 0 0 10px; }
+.mentor-name { font-weight: 600; color: #c9a227; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.rank-intro { font-style: italic; color: #c9c4be; }
+.exercise { display: grid; grid-template-columns: minmax(0, 520px) minmax(220px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 800px) { .exercise { grid-template-columns: 1fr; } }
+.exercise-count { color: #a09a93; margin: 0 0 6px; font-size: 0.85rem; }
+.prompt { font-weight: 600; margin: 0 0 12px; }
+.feedback { padding: 10px 12px; border-radius: 6px; background: var(--panel); border-left: 4px solid var(--c, var(--border)); margin: 0 0 12px; line-height: 1.5; }
+.feedback.correct, .feedback.alternative { --c: var(--best); }
+.feedback.wrong { --c: var(--blunder); }
+.feedback.illegal { --c: var(--inaccuracy); }
+.exercise-actions { display: flex; gap: 8px; }

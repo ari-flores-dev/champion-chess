@@ -1,0 +1,230 @@
+{
+  "mentor_welcome": "So you want to learn chess properly. Good. I will not hand you tricks; I will hand you a way of thinking. We begin where every master began: with the board, the pieces, and the king that must be hunted. Do the work at each rank and I will show you the next door.",
+  "ranks": [
+    {
+      "id": "apprentice",
+      "title": "Apprentice",
+      "elo": "400–800",
+      "intro": "First rank. Before strategy, before openings, you must learn the two facts that decide most games at this level: how a king is trapped, and how a piece is lost for nothing.",
+      "lessons": [
+        {
+          "id": "mate-patterns",
+          "title": "How a king is trapped",
+          "teaching": [
+            "Checkmate is not luck. It is a pattern: the king is attacked and every square around it is either blocked by its own men or covered by yours.",
+            "Look at a castled king behind three unmoved pawns. Those pawns are its shield, and also its prison. If the back rank is empty of defenders, a single rook or queen arriving there ends the game. Masters call this the back-rank mate.",
+            "With a lone king, the method is the same. Use your own king to take squares away, then let the queen or rook deliver the final check along the edge."
+          ],
+          "exercises": [
+            {
+              "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+              "prompt": "White to move. The black king has built its own prison. Close the door.",
+              "solution": "d1d8",
+              "hint": "Which rank can the black king not leave? Is anything guarding it?",
+              "success": "Rd8#. The pawns on f7, g7 and h7 do the rest of the work for you. Never forget this pattern, from either side of the board."
+            },
+            {
+              "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
+              "prompt": "White to move. Your king already guards g7 and h7. Finish it in one move.",
+              "solution": "b1b8",
+              "hint": "The king is on the edge. Which square along the edge can your queen check from, without being captured?",
+              "success": "Qb8#. Your king took two squares, your queen took the rest. Teamwork between king and queen wins every one of these endings."
+            }
+          ]
+        },
+        {
+          "id": "free-material",
+          "title": "Take what is offered",
+          "teaching": [
+            "At this level, more games are decided by pieces left unguarded than by any brilliant idea. Before every move, ask two questions: what does my opponent's last move attack, and what did it leave undefended?",
+            "A piece is 'hanging' when you can capture it and nothing can recapture. When your opponent hangs a piece, you do not need a plan. You take it, and you win."
+          ],
+          "exercises": [
+            {
+              "fen": "rnb1kbnr/pppp1ppp/8/4p3/4P2q/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+              "prompt": "White to move. Black has brought the queen out early. Look at every square your pieces attack.",
+              "solution": "f3h4",
+              "hint": "Count the knight's jumps from f3. One of them lands on something valuable.",
+              "success": "Nxh4. A whole queen for nothing. Your opponent forgot that knights attack in shapes the eye does not expect. You must never forget it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journeyman",
+      "title": "Journeyman",
+      "elo": "800–1200",
+      "intro": "You can now punish carelessness. The next step is to stop being careless yourself, and to begin making threats your opponent cannot meet: two at once.",
+      "lessons": [
+        {
+          "id": "spot-the-threat",
+          "title": "See your opponent's threat first",
+          "teaching": [
+            "My first teacher made me say aloud, before every move, what my opponent wanted. It felt slow. It made me strong.",
+            "The most famous trap in chess aims a queen and a bishop at f7, the square only the king defends. If you see the threat, defending is easy. If you do not, the game lasts four moves."
+          ],
+          "exercises": [
+            {
+              "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+              "prompt": "Black to move. White's queen and bishop both look at the same square. Defend, and do not lose your e5 pawn for nothing.",
+              "solution": "g7g6",
+              "hint": "Which square is attacked twice and defended only once? Block the queen's path, or add a defender.",
+              "success": "Good. g6 shuts the queen out and gains time by attacking it. Qe7 also holds. What you must never play here is Nf6??, which walks into Qxf7 mate."
+            }
+          ]
+        },
+        {
+          "id": "knight-fork",
+          "title": "The fork: two threats with one move",
+          "teaching": [
+            "One threat can be parried. Two threats at once usually cannot. This is the whole idea behind the fork.",
+            "The knight is the master of the fork because its attack cannot be blocked. When the enemy king and queen stand on squares a knight can reach together, look for the jump that checks one and attacks the other."
+          ],
+          "exercises": [
+            {
+              "fen": "4k3/8/8/1N1q4/8/8/P7/4K3 w - - 0 1",
+              "prompt": "White to move. The black queen attacks your knight. Do not retreat. Attack.",
+              "solution": "b5c7",
+              "hint": "Find a square where the knight gives check and attacks the queen at the same time.",
+              "success": "Nc7+. The king must move, and then the queen falls. Always look at checks first: they leave your opponent no time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adept",
+      "title": "Adept",
+      "elo": "1200–1600",
+      "intro": "Now you are dangerous in the middlegame. Two lessons separate the adept from the club player: pieces that cannot move, and kings that must walk in the endgame.",
+      "lessons": [
+        {
+          "id": "the-pin",
+          "title": "The pin: a piece that cannot move",
+          "teaching": [
+            "A pin is an attack on a piece that stands in front of something more valuable. If the piece behind is the king, the pinned piece cannot legally move at all.",
+            "When you see an enemy queen and king on the same line, ask whether a bishop or rook can stand on that line. Even if your piece can be captured, the trade may still win."
+          ],
+          "exercises": [
+            {
+              "fen": "4k3/3q4/8/8/P7/3B4/8/R3K3 w - - 0 1",
+              "prompt": "White to move. The queen and king stand on one diagonal. Exploit it.",
+              "solution": "d3b5",
+              "hint": "Which square on the a4 to e8 diagonal can your bishop reach, protected by a pawn?",
+              "success": "Bb5. The queen is pinned to the king. Black can take the bishop, but a4 recaptures and you are a full rook ahead."
+            }
+          ]
+        },
+        {
+          "id": "opposition",
+          "title": "Opposition: the king's duel",
+          "teaching": [
+            "In king and pawn endings, the king is a fighting piece. When the two kings face each other with one square between them, the side that does not have to move holds the opposition.",
+            "Holding the opposition forces the enemy king to give way, and your king walks forward to escort the pawn. Many games I have seen were thrown away by one careless king step."
+          ],
+          "exercises": [
+            {
+              "fen": "8/8/8/4k3/8/5K2/4P3/8 w - - 0 1",
+              "prompt": "White to move. Only one move wins. Take the opposition.",
+              "solution": "f3e3",
+              "hint": "Put your king directly facing the black king, with one square between them, so Black must move.",
+              "success": "Ke3. Now Black must give ground, and your king will lead the pawn home. Every other move lets Black take the opposition and draw."
+            },
+            {
+              "fen": "8/8/4k3/8/3K4/8/4P3/8 w - - 0 1",
+              "prompt": "White to move. Again, one move wins. Keep your king in front of the pawn.",
+              "solution": "d4e4",
+              "hint": "Face the black king on the same file.",
+              "success": "Ke4. King in front of the pawn, opposition in hand. This is the rule: the king leads, the pawn follows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expert",
+      "title": "Expert",
+      "elo": "1600–2000",
+      "intro": "You know the patterns. Now you must learn to pay for them. The expert gives up material when the position, not hope, demands it.",
+      "lessons": [
+        {
+          "id": "smothered-mate",
+          "title": "Smothered mate: a queen sacrifice",
+          "teaching": [
+            "Sometimes the enemy king has so many of its own pieces around it that a single knight check is mate. The art is in forcing that position.",
+            "The classic method: give your queen on the square beside the king so that a rook must take it. Then the rook blocks the king's last escape, and the knight delivers mate."
+          ],
+          "exercises": [
+            {
+              "fen": "r6k/6pp/7N/8/2Q5/8/6PP/6K1 w - - 0 1",
+              "prompt": "White to move. The king has no air. Force mate in two.",
+              "solution": "c4g8",
+              "hint": "Which square next to the king can your queen reach with check, where the king cannot recapture?",
+              "success": "Qg8+! Rxg8 is forced, and Nf7 is mate. A queen given away, a game won. Remember: in a forcing line, material counts only at the end."
+            }
+          ]
+        },
+        {
+          "id": "greek-gift",
+          "title": "The Greek gift",
+          "teaching": [
+            "When the opponent castles short and the h7 pawn is defended only by the king, a bishop sacrifice on h7 can rip the position open.",
+            "Before you play it, check three things: can a knight follow with Ng5+, can the queen join quickly on the h-file or d3, and is there no defender like a knight on f6 to stop it. When all three are true, the gift is deadly."
+          ],
+          "exercises": [
+            {
+              "fen": "rnbq1rk1/pppn1ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 7",
+              "prompt": "White to move. The knight has left f6. You know what to look for.",
+              "solution": "d3h7",
+              "hint": "The bishop on d3 points straight at a pawn guarded only by the king.",
+              "success": "Bxh7+! After Kxh7, Ng5+ and the queen comes to d3 or h5. Black's king is stripped bare. You calculated it; you did not hope."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "title": "Master",
+      "elo": "2000–2200+",
+      "intro": "You have the tactics. Masters are made in the endgame, where technique is everything and a single tempo is the whole game. These two positions every master knows by heart, one to win and one to save.",
+      "lessons": [
+        {
+          "id": "lucena",
+          "title": "Lucena: building the bridge",
+          "teaching": [
+            "Rook and pawn against rook is the most common endgame in chess. With your pawn on the seventh and your king in front of it, the winning method is called the Lucena position.",
+            "The problem is that your king is hidden on the queening square, and the enemy rook will check it from behind. The solution: first push the enemy king away with a check, then bring your rook to the fourth rank to build a 'bridge' that shelters your king from the checks."
+          ],
+          "exercises": [
+            {
+              "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+              "prompt": "White to move. Begin the winning procedure.",
+              "solution": "c1d1",
+              "hint": "Your king needs room to step out. Drive the black king further away first.",
+              "success": "Rd1+. After the king steps aside, Rd4! builds the bridge, and when the checks run out your rook blocks them on b4. This technique wins every time."
+            }
+          ]
+        },
+        {
+          "id": "philidor",
+          "title": "Philidor: the defender's wall",
+          "teaching": [
+            "Now the other side. You are a pawn down in a rook ending and the enemy king is advancing. The defence that has saved thousands of games is Philidor's.",
+            "Keep your king on the queening square and put your rook on your third rank, the sixth from White's side, so the enemy king cannot step forward. Only when the pawn advances to that rank do you send your rook to the far end and check from behind."
+          ],
+          "exercises": [
+            {
+              "fen": "4k3/8/8/3KP3/8/8/7R/r7 b - - 0 1",
+              "prompt": "Black to move. Hold the draw the way Philidor taught.",
+              "solution": "a1a6",
+              "hint": "Your rook should stand on the rank in front of the pawn, to keep the white king out.",
+              "success": "Ra6. The white king cannot reach the sixth rank. If e6, your rook drops to a1 and checks from behind forever. A draw saved by knowledge, not luck."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

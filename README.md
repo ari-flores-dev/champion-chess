@@ -4,8 +4,8 @@ A chess app built on Stockfish: game analysis with an evaluation bar, lessons fr
 
 ## Roadmap
 
-1. **Game analysis** (current): import from Lichess or Chess.com, or paste a PGN. Every move gets an eval, the engine's best move, and a label (best, good, inaccuracy, mistake, blunder).
-2. **Lessons**: rated lesson tracks with interactive positions checked by Stockfish.
+1. **Game analysis** (done): import from Lichess or Chess.com, or paste a PGN. Every move gets an eval, the engine's best move, and a label (best, good, inaccuracy, mistake, blunder).
+2. **Lessons** (current): a mentor-led path through five ranks, Apprentice (400) to Master (2200+). Each lesson teaches one idea, then you solve positions on the board and Stockfish checks your moves.
 3. **Play**: against the bot at different strengths, or both sides on one board.
 4. **Later**: YouTube game analysis.
 
@@ -26,4 +26,6 @@ npm install
 npm run dev
 ```
 
-Tests: `cd backend && pytest`.
+Tests: `cd backend && pytest`. The lesson tests also run Stockfish on every exercise, so a new lesson position fails CI if the engine disagrees with its solution.
+
+Lessons live in `backend/app/lessons.json`.
