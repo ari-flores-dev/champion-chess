@@ -47,3 +47,45 @@ export const analyzeGame = (pgn: string, depth = 14) =>
 
 export const fetchGames = (site: 'lichess' | 'chesscom', username: string) =>
   request<GameSummary[]>(`/api/games/${site}/${encodeURIComponent(username)}`)
+
+export interface Exercise {
+  fen: string
+  prompt: string
+}
+
+export interface Lesson {
+  id: string
+  title: string
+  teaching: string[]
+  exercises: Exercise[]
+}
+
+export interface Rank {
+  id: string
+  title: string
+  elo: string
+  intro: string
+  lessons: Lesson[]
+}
+
+export interface Curriculum {
+  mentor_welcome: string
+  ranks: Rank[]
+}
+
+export interface CheckResult {
+  result: 'correct' | 'alternative' | 'wrong' | 'illegal'
+  message: string
+  san?: string
+  fen?: string
+  reply_fen?: string | null
+}
+
+export const fetchCurriculum = () => request<Curriculum>('/api/lessons')
+
+export const checkMove = (lessonId: string, index: number, move: string) =>
+  request<CheckResult>(`/api/lessons/${lessonId}/exercises/${index}/check`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ move }),
+  })
